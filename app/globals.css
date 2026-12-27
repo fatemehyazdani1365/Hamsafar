@@ -640,12 +640,37 @@ textarea {
   margin-bottom: 60px;
 }
 .trip-card {
-  padding: 22px;
+  padding: 0;
+  overflow: hidden;
   border-radius: 20px;
   background: var(--surface);
   border: 1px solid var(--border);
   transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
   cursor: pointer;
+}
+.trip-cover {
+  position: relative;
+  height: 132px;
+  overflow: hidden;
+}
+.trip-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.trip-card:hover .trip-cover img {
+  transform: scale(1.06);
+}
+.trip-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4, 8, 18, 0.62), rgba(4, 8, 18, 0.08) 60%, transparent);
+}
+.trip-body {
+  padding: 18px 22px 20px;
 }
 .trip-card:hover {
   transform: translateY(-5px);
@@ -1327,4 +1352,235 @@ textarea {
   font-size: 0.72rem;
   font-weight: 500;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== hide platform badge (ZCode / z.ai corner logo) ===== */
+#zcode-site-badge,
+#__zcode-badge,
+div[id^="zcode-"][id$="-badge"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+}
+
+/* ================================================================== */
+/* ===== Nature theme — بنر عکسی، گالری طبیعت، ورود دوپرده‌ای ===== */
+/* ================================================================== */
+
+/* ---------- Hero photo banner ---------- */
+.hero-banner {
+  position: relative;
+  margin-top: 28px;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  color: #fff;
+}
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  background: url('/images/hero-road.jpg') center / cover no-repeat;
+  transform: scale(1.02);
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to left, rgba(4, 9, 20, 0.88), rgba(4, 9, 20, 0.55) 48%, rgba(4, 9, 20, 0.12)),
+    linear-gradient(to top, rgba(4, 9, 20, 0.6), transparent 55%);
+}
+.hero-banner .hero {
+  position: relative;
+  padding: 72px 0 64px;
+  color: #fff;
+}
+.hero-banner .hero p.lead {
+  color: rgba(255, 255, 255, 0.85);
+}
+.hero-banner .hero-badge {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero-banner .hero h1 .grad-text {
+  background: linear-gradient(120deg, #5eead4, #a5b4fc 55%, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Nature gallery ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+.gallery-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  height: 250px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.gallery-card:hover img {
+  transform: scale(1.07);
+}
+.gallery-card .cap {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 44px 18px 16px;
+  background: linear-gradient(to top, rgba(4, 8, 18, 0.82), transparent);
+  color: #fff;
+}
+.gallery-card .cap b {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 3px;
+}
+.gallery-card .cap span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Feature card accent line ---------- */
+.feature-card {
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--accent-grad);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+}
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* ---------- Split auth (ورود با پنل عکس) ---------- */
+.auth-split {
+  min-height: calc(100vh - 70px);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: stretch;
+}
+.auth-photo {
+  position: relative;
+  overflow: hidden;
+}
+.auth-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.auth-photo .shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4, 9, 20, 0.85), rgba(4, 9, 20, 0.15) 55%, rgba(4, 9, 20, 0.35));
+}
+.auth-photo .quote {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 30px 34px 34px;
+  color: #fff;
+}
+.auth-photo .quote h2 {
+  font-size: 1.35rem;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.auth-photo .quote p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+}
+.auth-photo .brand {
+  position: absolute;
+  top: 26px;
+  inset-inline-start: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(4, 9, 20, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+}
+.auth-form-side {
+  display: grid;
+  place-items: center;
+  padding: 44px 24px;
+  background: var(--bg);
+}
+
+/* ---------- Trip detail hero photo ---------- */
+.trip-hero-photo {
+  position: absolute;
+  inset: 0;
+  background: url('/images/canyon.jpg') center / cover no-repeat;
+  opacity: 0.3;
+}
+.trip-hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg) 4%, transparent 72%);
+}
+:root.dark .trip-hero-photo {
+  opacity: 0.24;
+}
+
+/* ---------- Responsive additions ---------- */
+@media (max-width: 900px) {
+  .hero-banner .hero {
+    padding: 54px 0 50px;
+  }
+  .auth-split {
+    grid-template-columns: 1fr;
+  }
+  .auth-photo {
+    height: 240px;
+  }
+  .auth-form-side {
+    min-height: 0;
+    padding: 34px 20px;
+  }
+}
+@media (max-width: 560px) {
+  .gallery-card {
+    height: 200px;
+  }
+  .auth-photo .quote {
+    padding: 20px 22px 24px;
+  }
+  .auth-photo .quote h2 {
+    font-size: 1.1rem;
+  }
 }
