@@ -30,6 +30,33 @@ export interface Expense {
   createdAt: string;
   // تقسیم نامساوی: سهم هر عضو (تومان)؛ اگر نباشد تقسیم برابر است
   shares?: Record<string, number>;
+  // تصویر رسید هزینه (data URL)
+  receipt?: string;
+}
+
+// ===== هماهنگی سفر: هشدارها (توقف / کمک) =====
+export type AlertKind = 'stop' | 'help';
+
+export interface TripAlert {
+  id: string;
+  tripId: string;
+  memberId: string;
+  memberName: string;
+  kind: AlertKind;
+  text?: string;
+  createdAt: string;
+}
+
+// ===== نقطه ملاقات و مقصد روی نقشه =====
+export interface TripPin {
+  tripId: string;
+  kind: 'meetpoint' | 'destination';
+  lat: number;
+  lng: number;
+  note?: string;
+  setBy?: string;   // member id
+  setByName?: string;
+  updatedAt: string;
 }
 
 export interface Trip {
