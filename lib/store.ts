@@ -4,7 +4,7 @@
 import crypto from 'crypto';
 import * as pgStore from './pgStore';
 import * as sqliteStore from './sqliteStore';
-import type { User, Member, Trip, GeoPoint } from './types';
+import type { User, Member, Trip, GeoPoint, TripAlert, AlertKind, TripPin } from './types';
 
 export const uid = () => crypto.randomUUID();
 
@@ -62,6 +62,7 @@ export async function addExpense(
     participantIds: string[];
     category: string;
     shares?: Record<string, number>;
+    receipt?: string;
   }
 ): Promise<boolean> {
   return USE_PG ? pgStore.addExpense(tripId, input) : sqliteStore.addExpense(tripId, input);
@@ -77,4 +78,45 @@ export async function reportLocation(tripId: string, phone: string, point: GeoPo
 
 export async function listLocations(tripId: string): Promise<{ memberId: string; name: string; phone: string; point: GeoPoint }[]> {
   return USE_PG ? pgStore.listLocations(tripId) : sqliteStore.listLocations(tripId);
+}
+
+// ===== هشدارهای هماهنگی =====
+export async function addAlert(tripId: string, memberId: string, kind: AlertKind, text?: string): Promise<TripAlert | null> {
+  return USE_PG ? pgStore.addAlert(tripId, memberId, kind, text) : sqliteStore.addAlert(tripId, memberId, kind, text);
+}
+
+export async function listAlerts(tripId: string, limit = 30): Promise<TripAlert[]> {
+  return USE_PG ? pgStore.listAlerts(tripId, limit) : sqliteStore.listAlerts(tripId, limit);
+}
+
+export async function clearAlerts(tripId: string): Promise<boolean> {
+  return USE_PG ? pgStore.clearAlerts(tripId) : sqliteStore.clearAlerts(tripId);
+}
+
+// ===== نقطه ملاقات / مقصد =====
+export async function setPin(
+  tripId: string,
+  kind: TripPin['kind'],
+  lat: number,
+  lng: number,
+  meta?: { note?: string; setBy?: string; setByName?: string }
+): Promise<TripPin> {
+  return USE_PG ? pgStore.setPin(tripId, kind, lat, lng, meta) : sqliteStore.setPin(tripId, kind, lat, lng, meta);
+}
+
+export async function getPin(tripId: string, kind: TripPin['kind']): Promise<TripPin | undefined> {
+  return USE_PG ? pgStore.getPin(tripId, kind) : sqliteStore.getPin(tripId, kind);
+}
+
+export async function removePin(tripId: string, kind: TripPin['kind']): Promise<boolean> {
+  return USE_PG ? pgStore.removePin(tripId, kind) : sqliteStore.removePin(tripId, kind);
+}
+
+// ===== کش ژئوکدینگ =====
+export async function getGeoCache(query: string): Promise<{ lat: number; lng: number } | undefined> {
+  return USE_PG ? pgStore.getGeoCache(query) : sqliteStore.getGeoCache(query);
+}
+
+export async function putGeoCache(query: string, lat: number, lng: number): Promise<void> {
+  return USE_PG ? pgStore.putGeoCache(query, lat, lng) : sqliteStore.putGeoCache(query, lat, lng);
 }
